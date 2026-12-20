@@ -16,8 +16,12 @@ with open(filename) as f:
     reader = csv.reader(f)
     header_row = next(reader)
 
+    # Identify the column indexes.
     for index, column_header in enumerate(header_row):
-        print(index, column_header)
+        if column_header == 'DATE':
+            date_index = index
+        elif column_header == 'OHUR':
+            rate_index = index
 
     # Extract dates and unemployment rates.
     dates = []
@@ -25,8 +29,8 @@ with open(filename) as f:
 
     for row in reader:
         try:
-            current_date = datetime.strptime(row[0], '%Y-%m-%d')
-            unemployment_rate = float(row[1])
+            current_date = datetime.strptime(row[date_index], '%Y-%m-%d')
+            unemployment_rate = float(row[rate_index])
         except ValueError:
             continue
         else:
@@ -39,10 +43,15 @@ fig, ax = plt.subplots()
 
 ax.plot(dates, unemployment_rates, color='blue')
 
+# Format the plot.
 ax.set_title("Ohio Unemployment (by Month): 1976 - 2022",
              fontsize=16)
 ax.set_xlabel("Date", fontsize=12)
 ax.set_ylabel("Unemp Rate", fontsize=12)
 ax.tick_params(labelsize=10)
+
+# Save the plot as an image.
+plt.tight_layout()
+plt.savefig('ohio_unemployment.png')
 
 plt.show()
