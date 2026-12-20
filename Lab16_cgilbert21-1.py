@@ -18,3 +18,14 @@ with open(filename) as f:
 
     for index, column_header in enumerate(header_row):
         print(index, column_header)
+
+    # Extract dates and unemployment rates.
+    dates = []
+    unemployment_rates = []
+
+    for row in reader:
+        dates.append(row[0])
+        unemployment_rates.append(row[1])
+
+print(dates[:5])
+print(unemployment_rates[:5])
