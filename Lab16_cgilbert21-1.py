@@ -38,3 +38,11 @@ plt.style.use('seaborn-v0_8-darkgrid')
 fig, ax = plt.subplots()
 
 ax.plot(dates, unemployment_rates, color='blue')
+
+ax.set_title("Ohio Unemployment (by Month): 1976 - 2022",
+             fontsize=16)
+ax.set_xlabel("Date", fontsize=12)
+ax.set_ylabel("Unemp Rate", fontsize=12)
+ax.tick_params(labelsize=10)
+
+plt.show()
