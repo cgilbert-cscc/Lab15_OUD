@@ -24,8 +24,14 @@ with open(filename) as f:
     unemployment_rates = []
 
     for row in reader:
-        dates.append(row[0])
-        unemployment_rates.append(row[1])
+        try:
+            current_date = datetime.strptime(row[0], '%Y-%m-%d')
+            unemployment_rate = float(row[1])
+        except ValueError:
+            continue
+        else:
+            dates.append(current_date)
+            unemployment_rates.append(unemployment_rate)
 
 print(dates[:5])
 print(unemployment_rates[:5])
