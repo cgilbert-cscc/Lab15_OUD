@@ -33,5 +33,8 @@ with open(filename) as f:
             dates.append(current_date)
             unemployment_rates.append(unemployment_rate)
 
-print(dates[:5])
-print(unemployment_rates[:5])
+# Plot the unemployment data.
+plt.style.use('seaborn-v0_8-darkgrid')
+fig, ax = plt.subplots()
+
+ax.plot(dates, unemployment_rates, color='blue')
